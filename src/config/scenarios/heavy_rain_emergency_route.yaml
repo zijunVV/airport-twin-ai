@@ -1,0 +1,31 @@
+scenario_id: heavy_rain_emergency_route
+label: Heavy rain with reduced visibility and emergency vehicle priority route
+objective: Evaluate emergency vehicle movement under adverse weather and reduced visibility.
+vehicle_types:
+  - emergency_vehicle
+  - shuttle_bus
+  - taxi
+  - private_car
+  - cargo_truck
+route_logic:
+  primary_corridor: regional_access
+  route_selection: fastest_path_with_priority_preemption_placeholders
+  priority_policy: emergency_vehicle_priority_and_clearance
+traffic_density: medium
+pedestrian_density: low
+weather:
+  condition: heavy_rain
+  road_surface: wet
+  wind: moderate
+visibility_meters: 800
+spawn_logic:
+  emergency_vehicle_dispatch: single_priority_vehicle_with_response_target
+  background_vehicle_spawn: reduced_speed_distribution
+metrics:
+  - emergency_response_time
+  - signal_preemption_delay
+  - safe_gap_compliance
+  - reduced_visibility_speed_drop
+  - incident_clearance_time
+digital_twin_relevance: Demonstrates resilience planning for emergency access and weather-sensitive smart mobility operations.
+

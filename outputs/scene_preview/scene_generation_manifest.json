@@ -1,0 +1,9 @@
+{
+  "mode": "obj_fallback",
+  "obj": "/Users/zijun/Documents/Codex/2026-07-08/you-are-an-expert-ai-software/outputs/airport-twin-ai/outputs/scene_preview/hkia_digital_twin_mvp.obj",
+  "mtl": "/Users/zijun/Documents/Codex/2026-07-08/you-are-an-expert-ai-software/outputs/airport-twin-ai/outputs/scene_preview/hkia_digital_twin_mvp.mtl",
+  "roads": 450,
+  "intersections": 180,
+  "vertices": 20448,
+  "faces": 5124
+}

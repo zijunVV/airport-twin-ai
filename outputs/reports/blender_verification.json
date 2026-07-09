@@ -1,0 +1,11 @@
+{
+  "blender_found": false,
+  "blender_path": null,
+  "script": "/Users/zijun/Documents/Codex/2026-07-08/you-are-an-expert-ai-software/outputs/airport-twin-ai/src/blender/build_hkia_scene.py",
+  "expected_blend": "/Users/zijun/Documents/Codex/2026-07-08/you-are-an-expert-ai-software/outputs/airport-twin-ai/outputs/scene_preview/hkia_digital_twin_mvp.blend",
+  "expected_screenshot": "/Users/zijun/Documents/Codex/2026-07-08/you-are-an-expert-ai-software/outputs/airport-twin-ai/outputs/screenshots/blender_scene_preview.png",
+  "status": "missing_blender",
+  "notes": [
+    "Install Blender with: brew install --cask blender"
+  ]
+}

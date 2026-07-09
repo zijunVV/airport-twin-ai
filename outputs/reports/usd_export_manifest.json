@@ -1,0 +1,23 @@
+{
+  "stage": "/Users/zijun/Documents/Codex/2026-07-08/you-are-an-expert-ai-software/outputs/airport-twin-ai/usd/stages/hkia_airport_twin_stage.usda",
+  "default_prim": "/World",
+  "hierarchy": [
+    "/World",
+    "/World/Airport",
+    "/World/RoadNetwork",
+    "/World/Intersections",
+    "/World/Buildings",
+    "/World/Vehicles",
+    "/World/Signals",
+    "/World/ScenarioObjects"
+  ],
+  "road_mesh_records": 450,
+  "intersection_markers": 180,
+  "placeholder_blocks": 3,
+  "route_types": [
+    "airport_access",
+    "cargo_candidate",
+    "local_access",
+    "regional_access"
+  ]
+}

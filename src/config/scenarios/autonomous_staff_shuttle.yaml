@@ -1,0 +1,29 @@
+scenario_id: autonomous_staff_shuttle
+label: Autonomous airport staff shuttle during weekday morning peak
+objective: Evaluate a recurring autonomous staff shuttle loop around terminal and airport service roads.
+vehicle_types:
+  - autonomous_staff_shuttle
+  - taxi
+  - private_car
+  - airport_service_vehicle
+route_logic:
+  primary_corridor: airport_access
+  route_selection: shortest_path_between_staff_parking_terminal_and_service_area
+  priority_policy: maintain_schedule_with_safe_gap_compliance
+traffic_density: medium_high
+pedestrian_density: medium
+weather:
+  condition: clear
+  road_surface: dry
+visibility_meters: 10000
+spawn_logic:
+  shuttle_headway_seconds: 300
+  background_vehicle_spawn: edge_weighted_by_road_class
+metrics:
+  - shuttle_travel_time
+  - stop_dwell_time
+  - passenger_wait_time
+  - route_adherence
+  - conflict_count
+digital_twin_relevance: Demonstrates staff mobility planning and autonomous shuttle readiness around controlled airport access roads.
+

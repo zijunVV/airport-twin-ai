@@ -1,0 +1,79 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    string project = "AirportTwin AI"
+    string source = "OpenStreetMap via OSMnx"
+    string crs = "EPSG:2326"
+    string stage_role = "USD-ready smart mobility digital twin hierarchy"
+    string future_omniverse_compatibility = "Layered hierarchy prepared for Omniverse import and later material/physics binding"
+
+    def Xform "Airport"
+    {
+        string asset_category = "site_context"
+        string source = "OpenStreetMap plus simplified procedural placeholders"
+        string scenario_relevance = "All HKIA perimeter mobility scenarios"
+        string future_omniverse_compatibility = "Container prim for airport-specific layers"
+        string area = "Hong Kong International Airport / North Lantau"
+    }
+
+    def Xform "RoadNetwork"
+    {
+        string asset_category = "roads"
+        string source = "data/processed/road_edges.geojson"
+        string scenario_relevance = "Shuttle, cargo, emergency, taxi/private vehicle route planning"
+        string future_omniverse_compatibility = "Road mesh prims can be replaced by authored USD mesh layers"
+        string road_mesh_records = "450"
+        string route_types = "airport_access, cargo_candidate, local_access, regional_access"
+    }
+
+    def Xform "Intersections"
+    {
+        string asset_category = "junctions"
+        string source = "data/processed/road_nodes.geojson"
+        string scenario_relevance = "Signal timing and conflict analysis placeholders"
+        string future_omniverse_compatibility = "Marker prims can be replaced by signal controller assets"
+        string intersection_markers = "180"
+    }
+
+    def Xform "Buildings"
+    {
+        string asset_category = "buildings"
+        string source = "procedural placeholder blocks"
+        string scenario_relevance = "Terminal, cargo, and perimeter context"
+        string future_omniverse_compatibility = "Mass models can be swapped for official BIM/CAD-derived USD assets"
+        string placeholder_blocks = "3"
+    }
+
+    def Xform "Vehicles"
+    {
+        string asset_category = "vehicles"
+        string source = "scenario configuration placeholders"
+        string scenario_relevance = "Autonomous shuttle, cargo, emergency, taxi, private vehicle actors"
+        string future_omniverse_compatibility = "Vehicle prims can bind to simulator-specific behavior schemas"
+        string vehicle_asset_status = "placeholder"
+    }
+
+    def Xform "Signals"
+    {
+        string asset_category = "signals"
+        string source = "intersection markers and future traffic-control data"
+        string scenario_relevance = "Signal timing, priority routing, and junction logic"
+        string future_omniverse_compatibility = "Prepared for future traffic light USD assets and control metadata"
+        string signal_asset_status = "placeholder"
+    }
+
+    def Xform "ScenarioObjects"
+    {
+        string asset_category = "scenario_objects"
+        string source = "src/config/scenarios/*.yaml"
+        string scenario_relevance = "Weather, spawn points, priority corridors, and metric probes"
+        string future_omniverse_compatibility = "Scenario objects can be loaded as separate USD layers or simulator configs"
+        string scenario_count = "3"
+    }
+}

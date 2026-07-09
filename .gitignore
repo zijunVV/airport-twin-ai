@@ -1,0 +1,35 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local tool caches
+.matplotlib/
+cache/
+
+# Blender local backups
+*.blend1
+*.blend2
+
+# Large/generated local outputs that can be regenerated
+outputs/screenshots/*.tmp
+outputs/scene_preview/*.blend1
+
+# Environment files
+.env
+.env.*
+
+# Private application/interview materials
+docs/*interview*
+docs/*resume*
+docs/*application*
+docs/*pitch*
+docs/*demo_presentation*
+docs/private/

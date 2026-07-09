@@ -1,0 +1,12 @@
+newmtl mat_regional_access
+Kd 0.08 0.10 0.12
+newmtl mat_airport_access
+Kd 0.10 0.20 0.45
+newmtl mat_cargo_candidate
+Kd 0.38 0.24 0.08
+newmtl mat_emergency_candidate
+Kd 0.55 0.05 0.05
+newmtl mat_local_access
+Kd 0.22 0.24 0.25
+newmtl mat_airport_block
+Kd 0.55 0.58 0.60

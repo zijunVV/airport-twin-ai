@@ -1,0 +1,29 @@
+scenario_id: cargo_congestion
+label: Cargo vehicle congestion near logistics access roads
+objective: Stress-test cargo and logistics access corridors under high freight demand.
+vehicle_types:
+  - heavy_cargo_truck
+  - light_goods_vehicle
+  - airport_service_vehicle
+  - private_car
+route_logic:
+  primary_corridor: cargo_candidate
+  route_selection: logistics_gate_queue_and_airport_access_connector
+  priority_policy: throughput_optimization_without_blocking_terminal_access
+traffic_density: high
+pedestrian_density: low
+weather:
+  condition: clear
+  road_surface: dry
+visibility_meters: 10000
+spawn_logic:
+  cargo_truck_arrival_pattern: peaked_shift_change_arrivals
+  background_vehicle_spawn: medium
+metrics:
+  - queue_length
+  - average_delay
+  - corridor_throughput
+  - bottleneck_duration
+  - emissions_proxy_idle_time
+digital_twin_relevance: Shows how the generated road network can support logistics bottleneck analysis around airport cargo access.
+

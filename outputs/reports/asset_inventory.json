@@ -1,0 +1,75 @@
+{
+  "roads": {
+    "usd_layer": "usd/layers/roads.usda",
+    "assets": [],
+    "metadata_fields": [
+      "asset_id",
+      "road_type",
+      "lane_count",
+      "source",
+      "crs",
+      "created_by"
+    ]
+  },
+  "buildings": {
+    "usd_layer": "usd/layers/buildings.usda",
+    "assets": [],
+    "metadata_fields": [
+      "asset_id",
+      "building_type",
+      "height_m",
+      "source",
+      "created_by"
+    ]
+  },
+  "vehicles": {
+    "usd_layer": "usd/layers/vehicles.usda",
+    "assets": [],
+    "metadata_fields": [
+      "asset_id",
+      "vehicle_type",
+      "scenario_role",
+      "created_by"
+    ]
+  },
+  "street_furniture": {
+    "usd_layer": "usd/layers/street_furniture.usda",
+    "assets": [],
+    "metadata_fields": [
+      "asset_id",
+      "furniture_type",
+      "placement_rule",
+      "created_by"
+    ]
+  },
+  "signals": {
+    "usd_layer": "usd/layers/signals.usda",
+    "assets": [],
+    "metadata_fields": [
+      "asset_id",
+      "signal_type",
+      "timing_profile",
+      "created_by"
+    ]
+  },
+  "vegetation": {
+    "usd_layer": "usd/layers/vegetation.usda",
+    "assets": [],
+    "metadata_fields": [
+      "asset_id",
+      "vegetation_type",
+      "placement_rule",
+      "created_by"
+    ]
+  },
+  "scenario_objects": {
+    "usd_layer": "usd/layers/scenario_objects.usda",
+    "assets": [],
+    "metadata_fields": [
+      "asset_id",
+      "scenario_id",
+      "behavior_role",
+      "created_by"
+    ]
+  }
+}

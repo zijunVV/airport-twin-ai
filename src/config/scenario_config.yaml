@@ -1,0 +1,29 @@
+scenarios:
+  autonomous_staff_shuttle_peak:
+    label: Scenario A - Autonomous airport staff shuttle during weekday morning peak
+    traffic_density: medium_high
+    vehicle_types: [autonomous_shuttle, taxi, private_car, airport_service_vehicle]
+    pedestrian_density: medium
+    weather: clear
+    visibility_meters: 10000
+    priority_routes: [staff_shuttle_loop, terminal_service_loop]
+    metrics: [travel_time, route_adherence, stop_dwell_time, conflict_count, passenger_wait_time]
+  cargo_congestion_logistics:
+    label: Scenario B - Cargo vehicle congestion near logistics access roads
+    traffic_density: high
+    vehicle_types: [cargo_truck, light_goods_vehicle, private_car, airport_service_vehicle]
+    pedestrian_density: low
+    weather: clear
+    visibility_meters: 10000
+    priority_routes: [cargo_access_corridor, logistics_gate_queue]
+    metrics: [queue_length, average_delay, bottleneck_duration, throughput, emissions_proxy]
+  rain_emergency_priority:
+    label: Scenario C - Heavy rain, reduced visibility, emergency vehicle priority route
+    traffic_density: medium
+    vehicle_types: [emergency_vehicle, taxi, private_car, shuttle_bus, cargo_truck]
+    pedestrian_density: low
+    weather: heavy_rain
+    visibility_meters: 800
+    priority_routes: [emergency_access_route, perimeter_clearance_route]
+    metrics: [emergency_response_time, signal_preemption_delay, safe_gap_compliance, incident_clearance_time]
+
