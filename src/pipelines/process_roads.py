@@ -120,16 +120,50 @@ def _write_scene_input(edges, nodes, output_path: Path) -> None:
 def _write_preview(edges, nodes, output_path: Path) -> None:
     import matplotlib
     matplotlib.use("Agg")
+    from matplotlib.lines import Line2D
     import matplotlib.pyplot as plt
+
+    route_styles = {
+        "airport_access": {"color": "#1f77b4", "linewidth": 2.2, "label": "Airport access"},
+        "cargo_candidate": {"color": "#ff7f0e", "linewidth": 2.0, "label": "Cargo candidate"},
+        "emergency_candidate": {"color": "#d62728", "linewidth": 2.4, "label": "Emergency candidate"},
+        "regional_access": {"color": "#2ca02c", "linewidth": 2.1, "label": "Regional access"},
+        "local_access": {"color": "#7f7f7f", "linewidth": 0.8, "label": "Local access"},
+    }
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fig, ax = plt.subplots(figsize=(12, 8))
-    for route_type, group in edges.groupby("route_type"):
-        group.plot(ax=ax, linewidth=1.4 if route_type != "local_access" else 0.7, label=route_type)
-    nodes.head(250).plot(ax=ax, markersize=5, color="black", alpha=0.45)
+    for route_type in ["local_access", "regional_access", "airport_access", "cargo_candidate", "emergency_candidate"]:
+        group = edges[edges["route_type"] == route_type]
+        if group.empty:
+            continue
+        style = route_styles[route_type]
+        group.plot(
+            ax=ax,
+            color=style["color"],
+            linewidth=style["linewidth"],
+            alpha=0.95 if route_type != "local_access" else 0.55,
+            zorder=3 if route_type != "local_access" else 1,
+        )
+    nodes.head(250).plot(ax=ax, markersize=5, color="#222222", alpha=0.45, zorder=4)
     ax.set_title("AirportTwin AI - HKIA / North Lantau OSM Road Network Preview")
     ax.set_axis_off()
-    ax.legend(loc="lower left", fontsize=8)
+    legend_handles = [
+        Line2D(
+            [0],
+            [0],
+            color=style["color"],
+            linewidth=style["linewidth"],
+            label=style["label"],
+            alpha=0.95 if route_type != "local_access" else 0.55,
+        )
+        for route_type, style in route_styles.items()
+        if not edges[edges["route_type"] == route_type].empty
+    ]
+    legend_handles.append(
+        Line2D([0], [0], marker="o", color="none", markerfacecolor="#222222", alpha=0.45, markersize=5, label="Intersection marker")
+    )
+    ax.legend(handles=legend_handles, loc="lower left", fontsize=8, frameon=True)
     fig.tight_layout()
     fig.savefig(output_path, dpi=180)
     plt.close(fig)
