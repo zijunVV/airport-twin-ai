@@ -15,13 +15,13 @@ It was built to answer a practical R&D question:
 
 > How can an AI-assisted engineering workflow turn real-world spatial data into a simulation-ready smart mobility digital twin foundation?
 
-This is not a photorealistic airport model and not a completed Omniverse simulator. It is a working, inspectable pipeline for **GIS acquisition -> road processing -> 3D scene preparation -> USD-ready asset organization -> scenario planning**.
+The current scope is a working, inspectable pipeline for **GIS acquisition -> road processing -> 3D scene preparation -> USD-ready asset organization -> scenario planning**. Photorealistic airport modeling and a completed Omniverse simulator are outside the current MVP.
 
 ## Why This Project Exists
 
 Traditional digital twin work often starts with manual 3D modeling or platform-specific scene authoring. That can create impressive visuals, but it may be hard to reproduce, update, or connect back to real transport network data.
 
-AirportTwin AI starts from the opposite direction: real GIS data first, then automated scene and asset generation.
+AirportTwin AI starts with real GIS data, followed by automated scene and asset generation.
 
 ```mermaid
 flowchart TB
@@ -300,7 +300,7 @@ If Blender is not installed, `generate_scene` writes an OBJ/MTL fallback scene. 
 | [GitHub Metadata](docs/17_github_metadata.md) | Topics, About text, and social preview guidance |
 | [Repository Audit](docs/18_repository_audit_report.md) | Public quality audit and remaining gaps |
 
-## Honest Scope
+## Current Scope
 
 Completed:
 
@@ -336,4 +336,4 @@ MIT License. See [LICENSE](LICENSE).
 
 ## Portfolio Positioning
 
-> I may not be a traditional 3D artist, but I can design an AI-assisted digital twin pipeline that turns real-world spatial data into simulation-ready smart mobility environments.
+> My background is not in traditional 3D artistry; my strength is designing AI-assisted digital twin pipelines that turn real-world spatial data into simulation-ready smart mobility environments.
